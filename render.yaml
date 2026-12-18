@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: margin
+    runtime: node
+    plan: starter
+    region: oregon
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: APP_SECRET
+        generateValue: true
+    disk:
+      name: margin-data
+      mountPath: /var/data
+      sizeGB: 1
